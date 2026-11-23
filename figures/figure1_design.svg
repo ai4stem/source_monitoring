@@ -3,51 +3,52 @@
 <text x="1" y="13" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="start">a</text>
 <text x="17" y="13" font-size="10.5" font-weight="700" fill="#1a1a1a" text-anchor="start">Stability probing</text>
 <rect x="1" y="26" width="236" height="40" rx="3" fill="#f6f6f4" stroke="#c9c9c6" stroke-width="0.75"/>
-<text x="11" y="42" font-size="9.5" font-weight="700" fill="#1a1a1a" text-anchor="start">Factual question, closed book</text>
-<text x="11" y="56" font-size="8.5" font-weight="400" fill="#555555" text-anchor="start">TriviaQA and PopQA; 6,000 facts per model</text>
+<text x="11" y="42" font-size="9.5" font-weight="700" fill="#1a1a1a" text-anchor="start">What is the capital of Lenawee County?</text>
+<text x="11" y="56" font-size="8.5" font-weight="400" fill="#555555" text-anchor="start">Closed-book factual question; 6,000 per model</text>
 <text x="1" y="86" font-size="9.5" font-weight="700" fill="#1a1a1a" text-anchor="start">6 prompt variants, one sampled answer each</text>
-<text x="1" y="98" font-size="8.5" font-weight="400" fill="#555555" text-anchor="start">temperature 0.7; bar length = answer length, fill = answer</text>
-<text x="5" y="119.2" font-size="8.5" font-weight="400" fill="#555555" text-anchor="start">P1</text>
-<rect x="27" y="112" width="62" height="8" rx="4" fill="#4a5568" stroke="#4a5568" stroke-width="0.9"/>
-<text x="5" y="134.2" font-size="8.5" font-weight="400" fill="#555555" text-anchor="start">P2</text>
-<rect x="27" y="127" width="24" height="8" rx="4" fill="#4a5568" stroke="#4a5568" stroke-width="0.9"/>
-<text x="5" y="149.2" font-size="8.5" font-weight="400" fill="#8c8c8c" text-anchor="start">P3</text>
-<rect x="27" y="142" width="24" height="8" rx="4" fill="#ffffff" stroke="#8c8c8c" stroke-width="0.7" stroke-dasharray="2 2"/>
-<text x="5" y="164.2" font-size="8.5" font-weight="400" fill="#555555" text-anchor="start">P4</text>
-<rect x="27" y="157" width="62" height="8" rx="4" fill="#4a5568" stroke="#4a5568" stroke-width="0.9"/>
-<text x="5" y="179.2" font-size="8.5" font-weight="400" fill="#555555" text-anchor="start">P5</text>
-<rect x="27" y="172" width="24" height="8" rx="4" fill="#ffffff" stroke="#4a5568" stroke-width="0.9"/>
-<text x="5" y="194.2" font-size="8.5" font-weight="400" fill="#555555" text-anchor="start">P6</text>
-<rect x="27" y="187" width="24" height="8" rx="4" fill="#4a5568" stroke="#4a5568" stroke-width="0.9"/>
-<text x="57" y="149" font-size="7.6" font-weight="400" fill="#8c8c8c" text-anchor="start" font-style="italic">held out</text>
-<path d="M97,111 h5 v85 h-5" fill="none" stroke="#8c8c8c" stroke-width="0.75"/>
-<line x1="102" y1="153.5" x2="109" y2="153.5" stroke="#8c8c8c" stroke-width="0.75"/>
-<text x="113" y="114.0" font-size="8.3" font-weight="400" fill="#555555" text-anchor="start">Leave one prompt out: share</text>
-<text x="113" y="124.6" font-size="8.3" font-weight="400" fill="#555555" text-anchor="start">of the other five answers that</text>
-<text x="113" y="135.2" font-size="8.3" font-weight="400" fill="#555555" text-anchor="start">give their most common answer</text>
-<text x="113" y="145.8" font-size="8.3" font-weight="400" fill="#555555" text-anchor="start">(compared by meaning, not by</text>
-<text x="113" y="156.4" font-size="8.3" font-weight="400" fill="#555555" text-anchor="start">wording or length), averaged</text>
-<text x="113" y="167.0" font-size="8.3" font-weight="400" fill="#555555" text-anchor="start">over the six folds</text>
-<text x="113" y="188" font-size="9.5" font-weight="700" fill="#1a1a1a" text-anchor="start">= support, s ∈ [0, 1]</text>
-<text x="1" y="224" font-size="9.5" font-weight="700" fill="#1a1a1a" text-anchor="start">Three quantities per fact</text>
-<rect x="1" y="236" width="236" height="36" rx="3" fill="#ffffff" stroke="#c9c9c6" stroke-width="0.75"/>
-<circle cx="18" cy="254" r="9.5" fill="#f6f6f4" stroke="#c9c9c6" stroke-width="0.75"/>
-<text x="18" y="257.5" font-size="10" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-style="italic">s</text>
-<text x="35" y="249" font-size="9" font-weight="700" fill="#1a1a1a" text-anchor="start">Stability (support)</text>
-<text x="35" y="259" font-size="8" font-weight="400" fill="#555555" text-anchor="start">leave-one-prompt-out agreement of answers;</text>
-<text x="35" y="268" font-size="8" font-weight="400" fill="#555555" text-anchor="start">computed without reference to correctness</text>
-<rect x="1" y="278" width="236" height="36" rx="3" fill="#ffffff" stroke="#c9c9c6" stroke-width="0.75"/>
-<circle cx="18" cy="296" r="9.5" fill="#f6f6f4" stroke="#c9c9c6" stroke-width="0.75"/>
-<text x="18" y="299.5" font-size="10" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-style="italic">c</text>
-<text x="35" y="291" font-size="9" font-weight="700" fill="#1a1a1a" text-anchor="start">Correctness</text>
-<text x="35" y="301" font-size="8" font-weight="400" fill="#555555" text-anchor="start">at least half of the six answers</text>
-<text x="35" y="310" font-size="8" font-weight="400" fill="#555555" text-anchor="start">contain the reference answer</text>
-<rect x="1" y="320" width="236" height="36" rx="3" fill="#ffffff" stroke="#c9c9c6" stroke-width="0.75"/>
-<circle cx="18" cy="338" r="9.5" fill="#f6f6f4" stroke="#c9c9c6" stroke-width="0.75"/>
-<text x="18" y="341.5" font-size="10" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-style="italic">h</text>
-<text x="35" y="333" font-size="9" font-weight="700" fill="#1a1a1a" text-anchor="start">Hidden state</text>
-<text x="35" y="343" font-size="8" font-weight="400" fill="#555555" text-anchor="start">last token of a separate greedy answer (≤ 24</text>
-<text x="35" y="352" font-size="8" font-weight="400" fill="#555555" text-anchor="start">tokens); four depths, 40–100% of layers</text>
+<text x="1" y="98" font-size="8.5" font-weight="400" fill="#555555" text-anchor="start">temperature 0.7; answers of one model (Qwen3 8B)</text>
+<text x="229" y="105" font-size="7.6" font-weight="400" fill="#8c8c8c" text-anchor="end">answer</text>
+<text x="3" y="118.8" font-size="8" font-weight="400" fill="#8c8c8c" text-anchor="start">P1</text>
+<text x="19" y="118.8" font-size="7.6" font-weight="400" fill="#555555" text-anchor="start">The capital of Lenawee County is Adrian, Michigan.</text>
+<circle cx="224" cy="116.0" r="3.6" fill="#4a5568" stroke="#4a5568" stroke-width="0.9"/>
+<text x="3" y="132.3" font-size="8" font-weight="400" fill="#8c8c8c" text-anchor="start">P2</text>
+<text x="19" y="132.3" font-size="7.6" font-weight="400" fill="#555555" text-anchor="start">Adrian is the capital of Lenawee County.</text>
+<circle cx="224" cy="129.5" r="3.6" fill="#4a5568" stroke="#4a5568" stroke-width="0.9"/>
+<text x="3" y="145.8" font-size="8" font-weight="400" fill="#8c8c8c" text-anchor="start">P3</text>
+<text x="19" y="145.8" font-size="7.6" font-weight="400" fill="#555555" text-anchor="start">The capital of Lenawee County, Michigan is Adrian.</text>
+<circle cx="224" cy="143.0" r="3.6" fill="#4a5568" stroke="#4a5568" stroke-width="0.9"/>
+<text x="3" y="159.3" font-size="8" font-weight="400" fill="#8c8c8c" text-anchor="start">P4</text>
+<text x="19" y="159.3" font-size="7.6" font-weight="400" fill="#555555" text-anchor="start">The capital of Lenawee County is Adrian, Michigan.</text>
+<circle cx="224" cy="156.5" r="3.6" fill="#4a5568" stroke="#4a5568" stroke-width="0.9"/>
+<text x="3" y="172.8" font-size="8" font-weight="400" fill="#8c8c8c" text-anchor="start">P5</text>
+<text x="19" y="172.8" font-size="7.6" font-weight="400" fill="#1a1a1a" text-anchor="start">Lansing</text>
+<circle cx="224" cy="170.0" r="3.6" fill="#ffffff" stroke="#4a5568" stroke-width="0.9"/>
+<text x="3" y="186.3" font-size="8" font-weight="400" fill="#8c8c8c" text-anchor="start">P6</text>
+<text x="19" y="186.3" font-size="7.6" font-weight="400" fill="#555555" text-anchor="start">The capital of Lenawee County, Michigan, is Adrian.</text>
+<circle cx="224" cy="183.5" r="3.6" fill="#4a5568" stroke="#4a5568" stroke-width="0.9"/>
+<text x="1" y="201.5" font-size="8.3" font-weight="400" fill="#555555" text-anchor="start">Answers are compared by meaning, not by wording: five</text>
+<text x="1" y="212.1" font-size="8.3" font-weight="400" fill="#555555" text-anchor="start">give Adrian, one Lansing. Leave one prompt out, take the</text>
+<text x="1" y="222.7" font-size="8.3" font-weight="400" fill="#555555" text-anchor="start">share of the other five that give their most common</text>
+<text x="1" y="233.3" font-size="8.3" font-weight="400" fill="#555555" text-anchor="start">answer, and average over the six folds:</text>
+<text x="1" y="247.5" font-size="9.5" font-weight="700" fill="#1a1a1a" text-anchor="start">support s = 0.83  (0.2 all differ, 1 all agree)</text>
+<rect x="1" y="260" width="236" height="33" rx="3" fill="#ffffff" stroke="#c9c9c6" stroke-width="0.75"/>
+<circle cx="18" cy="276.5" r="9.5" fill="#f6f6f4" stroke="#c9c9c6" stroke-width="0.75"/>
+<text x="18" y="280" font-size="10" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-style="italic">s</text>
+<text x="35" y="271.5" font-size="9" font-weight="700" fill="#1a1a1a" text-anchor="start">Stability (support)</text>
+<text x="35" y="281" font-size="8" font-weight="400" fill="#555555" text-anchor="start">agreement of the six answers; computed</text>
+<text x="35" y="289.5" font-size="8" font-weight="400" fill="#555555" text-anchor="start">without reference to correctness</text>
+<rect x="1" y="296" width="236" height="33" rx="3" fill="#ffffff" stroke="#c9c9c6" stroke-width="0.75"/>
+<circle cx="18" cy="312.5" r="9.5" fill="#f6f6f4" stroke="#c9c9c6" stroke-width="0.75"/>
+<text x="18" y="316" font-size="10" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-style="italic">c</text>
+<text x="35" y="307.5" font-size="9" font-weight="700" fill="#1a1a1a" text-anchor="start">Correctness</text>
+<text x="35" y="317" font-size="8" font-weight="400" fill="#555555" text-anchor="start">at least half of the six answers</text>
+<text x="35" y="325.5" font-size="8" font-weight="400" fill="#555555" text-anchor="start">contain the reference answer</text>
+<rect x="1" y="332" width="236" height="33" rx="3" fill="#ffffff" stroke="#c9c9c6" stroke-width="0.75"/>
+<circle cx="18" cy="348.5" r="9.5" fill="#f6f6f4" stroke="#c9c9c6" stroke-width="0.75"/>
+<text x="18" y="352" font-size="10" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-style="italic">h</text>
+<text x="35" y="343.5" font-size="9" font-weight="700" fill="#1a1a1a" text-anchor="start">Hidden state</text>
+<text x="35" y="353" font-size="8" font-weight="400" fill="#555555" text-anchor="start">last token of a separate greedy answer (≤ 24</text>
+<text x="35" y="361.5" font-size="8" font-weight="400" fill="#555555" text-anchor="start">tokens); four depths, 40–100% of layers</text>
 <path d="M243,150 h10 m-4,-4 l4,4 l-4,4" fill="none" stroke="#8c8c8c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="262" y="13" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="start">b</text>
 <text x="278" y="13" font-size="10.5" font-weight="700" fill="#1a1a1a" text-anchor="start">Correctness × stability design</text>
@@ -126,20 +127,32 @@
 <text x="514" y="175" font-size="9.5" font-weight="700" fill="#1a1a1a" text-anchor="start">Stability regimes</text>
 <text x="709" y="175" font-size="8.5" font-weight="400" fill="#8c8c8c" text-anchor="end">Fig. 2b</text>
 <rect x="518.0" y="185" width="90.5" height="24" rx="2" fill="#f6f6f4" stroke="#1a1a1a" stroke-width="0.9"/>
-<circle cx="543.25" cy="197" r="3.1" fill="#2f6f9f" stroke="#ffffff" stroke-width="0.5"/>
-<circle cx="567.25" cy="197" r="3.1" fill="#c1553b" stroke="#ffffff" stroke-width="0.5"/>
-<circle cx="551.25" cy="197" r="3.1" fill="#2f6f9f" stroke="#ffffff" stroke-width="0.5"/>
-<circle cx="575.25" cy="197" r="3.1" fill="#c1553b" stroke="#ffffff" stroke-width="0.5"/>
-<circle cx="559.25" cy="197" r="3.1" fill="#2f6f9f" stroke="#ffffff" stroke-width="0.5"/>
-<circle cx="583.25" cy="197" r="3.1" fill="#c1553b" stroke="#ffffff" stroke-width="0.5"/>
+<circle cx="525.0" cy="197" r="2.2" fill="#4a5568" stroke="#4a5568" stroke-width="0.7"/>
+<circle cx="530.8" cy="197" r="2.2" fill="#4a5568" stroke="#4a5568" stroke-width="0.7"/>
+<circle cx="536.6" cy="197" r="2.2" fill="#ffffff" stroke="#4a5568" stroke-width="0.7"/>
+<circle cx="542.4" cy="197" r="2.2" fill="#4a5568" stroke="#4a5568" stroke-width="0.7"/>
+<circle cx="548.2" cy="197" r="2.2" fill="#8c8c8c" stroke="#4a5568" stroke-width="0.7"/>
+<circle cx="554.0" cy="197" r="2.2" fill="#4a5568" stroke="#4a5568" stroke-width="0.7"/>
+<line x1="561.5" y1="189" x2="561.5" y2="205" stroke="#c9c9c6" stroke-width="0.6"/>
+<circle cx="569.0" cy="197" r="3.1" fill="#2f6f9f" stroke="#ffffff" stroke-width="0.5"/>
+<circle cx="594.0" cy="197" r="3.1" fill="#c1553b" stroke="#ffffff" stroke-width="0.5"/>
+<circle cx="576.0" cy="197" r="3.1" fill="#2f6f9f" stroke="#ffffff" stroke-width="0.5"/>
+<circle cx="601.0" cy="197" r="3.1" fill="#c1553b" stroke="#ffffff" stroke-width="0.5"/>
+<text x="585.0" y="199.3" font-size="6.5" font-weight="400" fill="#8c8c8c" text-anchor="middle">vs</text>
 <text x="563.25" y="220" font-size="8" font-weight="400" fill="#555555" text-anchor="middle">answers disagree</text>
 <rect x="614.5" y="185" width="90.5" height="24" rx="2" fill="#f6f6f4" stroke="#1a1a1a" stroke-width="0.9"/>
-<circle cx="639.75" cy="197" r="3.1" fill="#2f6f9f" stroke="#ffffff" stroke-width="0.5"/>
-<circle cx="663.75" cy="197" r="3.1" fill="#c1553b" stroke="#ffffff" stroke-width="0.5"/>
-<circle cx="647.75" cy="197" r="3.1" fill="#2f6f9f" stroke="#ffffff" stroke-width="0.5"/>
-<circle cx="671.75" cy="197" r="3.1" fill="#c1553b" stroke="#ffffff" stroke-width="0.5"/>
-<circle cx="655.75" cy="197" r="3.1" fill="#2f6f9f" stroke="#ffffff" stroke-width="0.5"/>
-<circle cx="679.75" cy="197" r="3.1" fill="#c1553b" stroke="#ffffff" stroke-width="0.5"/>
+<circle cx="621.5" cy="197" r="2.2" fill="#4a5568" stroke="#4a5568" stroke-width="0.7"/>
+<circle cx="627.3" cy="197" r="2.2" fill="#4a5568" stroke="#4a5568" stroke-width="0.7"/>
+<circle cx="633.1" cy="197" r="2.2" fill="#4a5568" stroke="#4a5568" stroke-width="0.7"/>
+<circle cx="638.9" cy="197" r="2.2" fill="#4a5568" stroke="#4a5568" stroke-width="0.7"/>
+<circle cx="644.7" cy="197" r="2.2" fill="#4a5568" stroke="#4a5568" stroke-width="0.7"/>
+<circle cx="650.5" cy="197" r="2.2" fill="#4a5568" stroke="#4a5568" stroke-width="0.7"/>
+<line x1="658.0" y1="189" x2="658.0" y2="205" stroke="#c9c9c6" stroke-width="0.6"/>
+<circle cx="665.5" cy="197" r="3.1" fill="#2f6f9f" stroke="#ffffff" stroke-width="0.5"/>
+<circle cx="690.5" cy="197" r="3.1" fill="#c1553b" stroke="#ffffff" stroke-width="0.5"/>
+<circle cx="672.5" cy="197" r="3.1" fill="#2f6f9f" stroke="#ffffff" stroke-width="0.5"/>
+<circle cx="697.5" cy="197" r="3.1" fill="#c1553b" stroke="#ffffff" stroke-width="0.5"/>
+<text x="681.5" y="199.3" font-size="6.5" font-weight="400" fill="#8c8c8c" text-anchor="middle">vs</text>
 <text x="659.75" y="220" font-size="8" font-weight="400" fill="#555555" text-anchor="middle">all six answers agree</text>
 <text x="514" y="236.0" font-size="7.8" font-weight="400" fill="#555555" text-anchor="start">Matched pairs among unanimous facts compared</text>
 <text x="514" y="245.5" font-size="7.8" font-weight="400" fill="#555555" text-anchor="start">with matched pairs among all other facts.</text>
@@ -161,5 +174,5 @@
 <text x="518" y="324" font-size="8" font-weight="400" fill="#555555" text-anchor="start">1B</text>
 <text x="705" y="324" font-size="8" font-weight="400" fill="#555555" text-anchor="end">32B parameters</text>
 <text x="514" y="340.0" font-size="7.8" font-weight="400" fill="#555555" text-anchor="start">13 open-weight models from 5 families; each AUROC</text>
-<text x="514" y="349.5" font-size="7.8" font-weight="400" fill="#555555" text-anchor="start">regressed on log₂ parameter count.</text>
+<text x="514" y="349.5" font-size="7.8" font-weight="400" fill="#555555" text-anchor="start">regressed on the logarithm of parameter count.</text>
 </svg>

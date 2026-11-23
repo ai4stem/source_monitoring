@@ -68,51 +68,48 @@ def flow_arrow(x, y):
 AX = 1
 panel_head(AX, "a", "Stability probing")
 rect(AX, 26, 236, 40, fill=PANEL)
-t(AX + 10, 42, "Factual question, closed book", w="700")
-t(AX + 10, 56, "TriviaQA and PopQA; 6,000 facts per model", size=8.5, fill=INK2)
+t(AX + 10, 42, "What is the capital of Lenawee County?", w="700")
+t(AX + 10, 56, "Closed-book factual question; 6,000 per model", size=8.5, fill=INK2)
 
 t(AX, 86, "6 prompt variants, one sampled answer each", w="700")
-t(AX, 98, "temperature 0.7; bar length = answer length, fill = answer", size=8.5, fill=INK2)
+t(AX, 98, "temperature 0.7; answers of one model (Qwen3 8B)", size=8.5, fill=INK2)
 
-GX, GY, DY = AX + 26, 116, 15
-# one answer per prompt variant: bar length = answer length, fill = which answer is given
-answers = [("L", "A"), ("S", "A"), ("S", "A"), ("L", "A"), ("S", "B"), ("S", "A")]
-HELD = 2
-LW, SW = 62, 24
-for r, (length, ans) in enumerate(answers):
+# the six answers actually given by qwen3-8b to this question (probed_qwen3-8b.jsonl);
+# support_anchor = 0.833, support_string = 0.40, correct = 1
+GY, DY = 116, 13.5
+answers = [("The capital of Lenawee County is Adrian, Michigan.", "A"),
+           ("Adrian is the capital of Lenawee County.", "A"),
+           ("The capital of Lenawee County, Michigan is Adrian.", "A"),
+           ("The capital of Lenawee County is Adrian, Michigan.", "A"),
+           ("Lansing", "B"),
+           ("The capital of Lenawee County, Michigan, is Adrian.", "A")]
+CHX = AX + 228
+t(CHX, GY - 11, "answer", size=7.6, fill=INK3, anchor="end")
+for r, (txt, ans) in enumerate(answers):
     y = GY + r * DY
-    held = r == HELD
-    t(AX + 4, y + 3.2, f"P{r + 1}", size=8.5, fill=INK3 if held else INK2)
-    w = LW if length == "L" else SW
-    if held:
-        rect(GX, y - 4, w, 8, fill="#ffffff", stroke=INK3, sw=0.7, rx=4, extra=' stroke-dasharray="2 2"')
-    else:
-        rect(GX, y - 4, w, 8, fill=ANS_A if ans == "A" else ANS_B, stroke=ANS_A, sw=0.9, rx=4)
-t(GX + SW + 6, GY + HELD * DY + 3, "held out", size=7.6, fill=INK3, style="italic")
-# bracket for the other five rows
-bx = GX + LW + 8
-o.append(f'<path d="M{bx},{GY - 5} h5 v{5 * DY + 10} h-5" fill="none" stroke="{INK3}" stroke-width="0.75"/>')
-line(bx + 5, GY + 2.5 * DY, bx + 12, GY + 2.5 * DY)
-TX = bx + 16
-lines(TX, GY - 2, ["Leave one prompt out: share", "of the other five answers that", "give their most common answer",
-                   "(compared by meaning, not by", "wording or length), averaged", "over the six folds"],
-      size=8.3, lh=10.6, fill=INK2)
-t(TX, GY + 72, "= support, s ∈ [0, 1]", size=9.5, w="700")
+    t(AX + 2, y + 2.8, f"P{r + 1}", size=8, fill=INK3)
+    t(AX + 18, y + 2.8, txt, size=7.6, fill=INK if ans == "B" else INK2)
+    circ(CHX - 5, y, 3.6, ANS_A if ans == "A" else ANS_B, stroke=ANS_A, sw=0.9)
+LY = GY + 5 * DY + 18
+lines(AX, LY, ["Answers are compared by meaning, not by wording: five",
+               "give Adrian, one Lansing. Leave one prompt out, take the",
+               "share of the other five that give their most common",
+               "answer, and average over the six folds:"], size=8.3, lh=10.6, fill=INK2)
+t(AX, LY + 46, "support s = 0.83  (0.2 all differ, 1 all agree)", size=9.5, w="700")
 
 # three per-fact quantities
-QY = 224
-t(AX, QY, "Three quantities per fact", w="700")
-rows = [("s", "Stability (support)", "leave-one-prompt-out agreement of answers;", "computed without reference to correctness"),
+QY = 260
+rows = [("s", "Stability (support)", "agreement of the six answers; computed", "without reference to correctness"),
         ("c", "Correctness", "at least half of the six answers", "contain the reference answer"),
         ("h", "Hidden state", "last token of a separate greedy answer (≤ 24", "tokens); four depths, 40–100% of layers")]
 for i, (sym, name, d1, d2) in enumerate(rows):
-    y = QY + 12 + i * 42
-    rect(AX, y, 236, 36, fill="#ffffff")
-    circ(AX + 17, y + 18, 9.5, PANEL, stroke=RULE)
-    t(AX + 17, y + 21.5, sym, size=10, w="700", anchor="middle", style="italic")
-    t(AX + 34, y + 13, name, size=9, w="700")
-    t(AX + 34, y + 23, d1, size=8, fill=INK2)
-    t(AX + 34, y + 32, d2, size=8, fill=INK2)
+    y = QY + i * 36
+    rect(AX, y, 236, 33, fill="#ffffff")
+    circ(AX + 17, y + 16.5, 9.5, PANEL, stroke=RULE)
+    t(AX + 17, y + 20, sym, size=10, w="700", anchor="middle", style="italic")
+    t(AX + 34, y + 11.5, name, size=9, w="700")
+    t(AX + 34, y + 21, d1, size=8, fill=INK2)
+    t(AX + 34, y + 29.5, d2, size=8, fill=INK2)
 
 flow_arrow(243, 150)
 
@@ -201,10 +198,15 @@ for i, (lab, used) in enumerate(labels):
     x = ax0 + i * (seg + 6)
     rect(x, y + 25, seg, 24, fill=PANEL if used else "#ffffff", stroke=INK if used else RULE,
          sw=0.9 if used else 0.6, rx=2, extra="" if used else ' stroke-dasharray="2 2"')
-    if used:
-        for k in range(3):
-            circ(x + seg / 2 - 20 + k * 8, y + 37, 3.1, COR, stroke="#ffffff", sw=0.5)
-            circ(x + seg / 2 - 20 + (k + 3) * 8, y + 37, 3.1, INC, stroke="#ffffff", sw=0.5)
+    pat = "AABACA" if i == 0 else "AAAAAA"          # six answers: mixed versus identical
+    for k, ch in enumerate(pat):
+        fill = {"A": ANS_A, "B": ANS_B, "C": INK3}[ch]
+        circ(x + 7 + k * 5.8, y + 37, 2.2, fill, stroke=ANS_A, sw=0.7)
+    line(x + 43.5, y + 29, x + 43.5, y + 45, stroke=RULE, sw=0.6)
+    for k in range(2):
+        circ(x + 51 + k * 7, y + 37, 3.1, COR, stroke="#ffffff", sw=0.5)
+        circ(x + 76 + k * 7, y + 37, 3.1, INC, stroke="#ffffff", sw=0.5)
+    t(x + 67, y + 39.3, "vs", size=6.5, fill=INK3, anchor="middle")
     t(x + seg / 2, y + 60, lab, size=8, fill=INK2 if used else INK3, anchor="middle")
 lines(CX + 10, y + 76, ["Matched pairs among unanimous facts compared",
                         "with matched pairs among all other facts."], size=7.8, lh=9.5, fill=INK2)
@@ -224,7 +226,7 @@ for i, s in enumerate(sizes):
 t(ax0, y + 60, "1B", size=8, fill=INK2)
 t(ax1, y + 60, "32B parameters", size=8, fill=INK2, anchor="end")
 lines(CX + 10, y + 76, ["13 open-weight models from 5 families; each AUROC",
-                        "regressed on log₂ parameter count."], size=7.8, lh=9.5, fill=INK2)
+                        "regressed on the logarithm of parameter count."], size=7.8, lh=9.5, fill=INK2)
 
 SVG = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="180mm" '
        f'height="{H / 4:.1f}mm" font-family="Arial, Helvetica, \'Liberation Sans\', sans-serif">\n'

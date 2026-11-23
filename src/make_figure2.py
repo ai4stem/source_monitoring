@@ -237,9 +237,12 @@ def main():
         yg, lo, hi = fit["band"](xg)
         ax.fill_between(xg, lo, hi, color="#000000", alpha=0.07, lw=0, zorder=1)
         ax.plot(xg, yg, color=INK, lw=0.9, zorder=2)
-        for s, v, fam in zip(sizes, vals, fams):
+        for j, (s, v, fam) in enumerate(zip(sizes, vals, fams)):
             col, mk = FAMILY_STYLE[fam]
-            ax.plot(math.log2(s), v, mk, ms=MS, mfc=col, mec="white", mew=0.6,
+            # models of identical size are set side by side (display only; the fit uses the true size)
+            same = [i for i, t in enumerate(sizes) if t == s]
+            dx = (same.index(j) - (len(same) - 1) / 2) * 0.17
+            ax.plot(math.log2(s) + dx, v, mk, ms=MS, mfc=col, mec="white", mew=0.6,
                     zorder=4 if fam == "Phi" else 3)
         ax.set_xlim(-0.35, 5.35); ax.set_ylim(0.49, 0.815)
         ax.set_xticks([0, 1, 2, 3, 4, 5]); ax.set_xticklabels(["1", "2", "4", "8", "16", "32"])
@@ -258,7 +261,7 @@ def main():
             ax.set_ylabel("Correctness AUROC", labelpad=4)
         else:
             ax.set_yticklabels([])
-        panel_label(fig, ax, lab, 0.012 if ax is axs[0] else ax.get_position().x0 - 0.03,
+        panel_label(fig, ax, lab, ax.get_position().x0 - 0.03,
                     dy_pt=21)
 
     fh = [Line2D([], [], marker=mk, ls="", ms=MS, mfc=col, mec="white", mew=0.6, label=f)
