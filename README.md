@@ -99,6 +99,10 @@ reported as a sensitivity analysis can be traced. Scripts in `src/` not mentione
 this file (source-attribution head, attention signals, grey-zone and UH/AH probes,
 commercial-API comparison) belong to earlier designs and are not used in the paper.
 
+## License
+
+MIT (see `LICENSE`). TriviaQA, PopQA and the models keep their own licenses.
+
 ## Contact
 
 Hunkoog Jho, Pusan National University.
