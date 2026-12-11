@@ -2,8 +2,8 @@
 
 Code and derived results for
 
-> H. Jho and W. Luo. *Large language models represent correctness independently of
-> response consistency but only faintly.*
+> H. Jho and W. Luo. *Internal states of large language models reveal little about
+> factual correctness beyond response consistency.*
 
 The study asks whether the hidden state of a language model encodes the correctness of
 its answer independently of how consistently the model gives that answer. Thirteen
