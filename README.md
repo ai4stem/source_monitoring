@@ -27,7 +27,8 @@ Not in the repository because of their size: the stored model answers
 (`src/outputs/probed_<model>.jsonl`, 263 MB in total) and the hidden states
 (`src/outputs/hidden2x2_<model>.npz`, 1.7 GB in total). The figures and tables can be
 regenerated from the JSON files without them; re-running the probing analyses requires
-them (regenerate with step 1, or obtain the deposited copies).
+them (regenerate with step 1, or obtain the deposited copies from Zenodo,
+https://doi.org/10.5281/zenodo.25143343).
 
 ## Environment
 
